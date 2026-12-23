@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stardust café</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #d8f3ff;
+      color: #162433;
+      font-family: sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    #portada {
+      width: 100%;
+      max-width: 420px;
+      margin: auto;
+    }
+    .cinnamoroll-top {
+      display: block;
+      margin: 0 auto 8px auto;
+      width: 150px;
+      height: auto;
+      image-rendering: pixelated;
+    }
+    .titulo-servidor {
+      text-align: center;
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 3.2rem;
+      color: #869cff;
+      margin-top: 0;
+      margin-bottom: 4px;
+    }
+    .subtitulo-discord {
+      text-align: center;
+      font-size: 1rem;
+      color: #869cff;
+      margin-top: 0;
+      letter-spacing: 2px;
+    }
+        .banner-minijuegos {
+      display: block;
+      width: 100%;
+      max-height: 110px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1.5px solid #869cff;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+    }
+    .fila-iconos-pequenos-mj {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-icono-pequeno-mj {
+      background-color: #f4f9ff;
+      border: 1.5px solid #869cff;
+      border-radius: 12px;
+      padding: 6px 8px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .btn-icono-pequeno-mj img {
+      width: 34px;
+      height: 34px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+    .btn-icono-pequeno-mj span {
+      font-size: 0.68rem;
+      font-weight: bold;
+      color: #162433;
+      line-height: 1;
+    }
+    .panel-mascota-virtual {
+      background-color: #f4f9ff;
+      border: 1.5px solid #869cff;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    @keyframes meneoMascota {
+      0% { transform: translateY(0px) rotate(0deg) scale(1); }
+      25% { transform: translateY(-5px) rotate(-3deg) scale(1.03); }
+      50% { transform: translateY(0px) rotate(0deg) scale(1); }
+      75% { transform: translateY(-5px) rotate(3deg) scale(1.03); }
+      100% { transform: translateY(0px) rotate(0deg) scale(1); }
+    }
+    .img-mascota-estado {
+      display: block;
+      width: 118px;
+      height: 118px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 2px solid #869cff;
+      margin: 8px auto;
+      animation: meneoMascota 1.6s ease-in-out infinite;
+    }
+    .estado-texto-mascota {
+      margin: 4px 0 10px 0;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #162433;
+    }
+    .grid-acciones-emoji {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn-emoji-mascota {
+      background-color: #e6fbff;
+      color: #162433;
+      border: 1.5px solid #869cff;
+      border-radius: 12px;
+      padding: 8px 6px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .lista-barritas-mascota {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-align: left;
+      background-color: #ffffff;
+      border: 1px solid #869cff;
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .fila-barrita-mv {
+      font-size: 0.76rem;
+      font-weight: bold;
+      color: #162433;
+    }
+    .barra-fondo-mv {
+      width: 100%;
+      height: 10px;
+      background-color: #d8f3ff;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 3px;
+    }
+    .barra-relleno-mv {
+      height: 100%;
+      width: 0%;
+      background-color: #869cff;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .botones-principales {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .boton-play {
+      background-color: #869cff;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 32px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .panel-musica {
+      margin-top: 22px;
+    }
+    .fila-cuadrados {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-cuadrado {
+      width: 96px;
+      height: 96px;
+      background-color: #ffffff;
+      color: #162433;
+      border: 2px solid #869cff;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px;
+      box-sizing: border-box;
+    }
+    .btn-cuadrado .emoji {
+      font-size: 1.5rem;
+    }
+    .estado-musica {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #4f46e5;
+      font-weight: bold;
+    }
+    .selector-pistas {
+      display: none;
+      width: 100%;
+      max-width: 320px;
+      margin: 12px auto 0 auto;
+      background: #ffffff;
+      border: 2px solid #869cff;
+      border-radius: 14px;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+    .opcion-pista {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid #869cff;
+      background: #d8f3ff;
+      color: #162433;
+      font-size: 0.92rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    .credito-inicio {
+      position: fixed;
+      bottom: 10px;
+      left: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: #000000;
+      font-weight: bold;
+      z-index: 10;
+    }
+    .credito-inicio img {
+      width: 24px;
+      height: 24px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+    .interior {
+      display: none;
+      width: 100%;
+      max-width: 420px;
+      margin: auto;
+      background-color: #ffffff;
+      border: 2px solid #869cff;
+      border-radius: 24px;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .interior.chat-grande {
+      max-width: 500px;
+    }
+    .banner-arriba {
+      display: block;
+      width: 100%;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+    .banner-abajo {
+      display: block;
+      width: 100%;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-top: 4px;
+      margin-bottom: 12px;
+    }
+    .grid-secciones {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-seccion {
+      background-color: #f4f9ff;
+      border: 1.5px solid #869cff;
+      border-radius: 14px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .card-seccion img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+    .card-seccion span {
+      font-size: 0.75rem;
+      font-weight: bold;
+      color: #162433;
+      line-height: 1.15;
+    }
+    .boton-volver {
+      background-color: #d8f3ff;
+      color: #162433;
+      border: 2px solid #869cff;
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-weight: bold;
+      margin-top: 4px;
+      cursor: pointer;
+    }
+    .titulo-notes {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: #869cff;
+      font-size: 1.4rem;
+    }
+    .titulo-chat-gordo {
+      margin-top: 0;
+      margin-bottom: 12px;
+      color: #869cff;
+      font-family: "Fredoka", "Arial Rounded MT Bold", sans-serif;
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: 0.5px;
+    }
+    .panel-perfil-chat {
+      background-color: #f8e3e7;
+      border: 2px solid #b1bccc;
+      border-radius: 20px;
+      padding: 16px 14px;
+      margin-bottom: 14px;
+      text-align: left;
+      box-sizing: border-box;
+    }
+    .titulo-perfil-chat {
+      margin: 0 0 12px 0;
+      text-align: center;
+      color: #4b4c47;
+      font-family: "Fredoka", "Arial Rounded MT Bold", sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+    }
+    .etiqueta-perfil {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #4b4c47;
+      margin-bottom: 6px;
+    }
+    .input-perfil-apodo {
+      width: 100%;
+      background-color: #d7dfeb;
+      color: #162433;
+      border: 1.5px solid #b1bccc;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-weight: bold;
+      box-sizing: border-box;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .fila-colores-preset {
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .swatch-color {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #b1bccc;
+      cursor: pointer;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    .swatch-color.activo {
+      border: 3px solid #4b4c47;
+      transform: scale(1.08);
+    }
+    .fila-color-custom {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      background-color: #f8d6dc;
+      border: 1.5px solid #b1bccc;
+      border-radius: 14px;
+      padding: 8px 10px;
+    }
+    .input-hex-custom {
+      flex: 1;
+      background-color: #d7dfeb;
+      color: #162433;
+      border: 1.5px solid #b1bccc;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      outline: none;
+      box-sizing: border-box;
+    }
+    .input-picker-color {
+      width: 38px;
+      height: 34px;
+      border: 1.5px solid #b1bccc;
+      border-radius: 10px;
+      background: #d7dfeb;
+      padding: 2px;
+      cursor: pointer;
+    }
+    .btn-aceptar-perfil {
+      width: 100%;
+      background-color: #b1bccc;
+      color: #162433;
+      border: 2px solid #4b4c47;
+      border-radius: 16px;
+      padding: 10px 16px;
+      font-family: "Fredoka", "Arial Rounded MT Bold", sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .barra-usuario-chat {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background-color: #e6fbff;
+      color: #000000;
+      border: 1.5px solid #869cff;
+      border-radius: 16px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+    .badge-apodo-chat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #000000;
+    }
+    .punto-color-apodo {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid #000000;
+      display: inline-block;
+    }
+    .btn-editar-perfil {
+      background-color: #ffffff;
+      color: #000000;
+      border: 1.5px solid #869cff;
+      border-radius: 12px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .caja-notes {
+      width: 100%;
+      min-height: 120px;
+      background-color: #f4f9ff;
+      border: 1.5px solid #869cff;
+      border-radius: 14px;
+      padding: 12px;
+      box-sizing: border-box;
+      text-align: left;
+      font-size: 0.9rem;
+      color: #162433;
+      margin-bottom: 12px;
+    }    .panel-pizarron {
+      background-color: #f4f9ff;
+      border: 2px solid #869cff;
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    .barra-herramientas-pizarron {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .btn-herramienta-pizarron {
+      background-color: #ffffff;
+      color: #162433;
+      border: 1.5px solid #869cff;
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-herramienta-pizarron.activo {
+      background-color: #869cff;
+      color: #ffffff;
+    }
+    .fila-colores-pastel {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .color-pastel-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid #869cff;
+      cursor: pointer;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    .color-pastel-btn.activo {
+      border: 3px solid #162433;
+      transform: scale(1.1);
+    }
+    .lienzo-pizarron {
+      display: block;
+      width: 100%;
+      max-width: 360px;
+      height: 240px;
+      margin: 0 auto 10px auto;
+      border: 2px solid #869cff;
+      border-radius: 14px;
+      background-color: #ffffff;
+      touch-action: none;
+      box-sizing: border-box;
+    }
+    .seccion-carpetas-pizarron {
+      margin-top: 12px;
+      text-align: left;
+    }
+    .titulo-carpetas-pizarron {
+      margin: 0 0 8px 0;
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: #162433;
+    }
+    .grid-carpetas-pizarron {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .carpeta-item {
+      background-color: #ffffff;
+      border: 1.5px solid #869cff;
+      border-radius: 12px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .carpeta-item img {
+      width: 42px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+    .carpeta-item span {
+      font-size: 0.72rem;
+      font-weight: bold;
+      color: #162433;
+      word-break: break-word;
+      line-height: 1.1;
+    }
+    .visor-carpeta-pizarron {
+      display: none;
+      background-color: #ffffff;
+      border: 1.5px solid #869cff;
+      border-radius: 14px;
+      padding: 10px;
+      margin-top: 8px;
+      text-align: left;
+    }
+    .grid-dibujos-guardados {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .tarjeta-dibujo-guardado {
+      border: 1px solid #869cff;
+      border-radius: 10px;
+      padding: 6px;
+      background-color: #f4f9ff;
+      text-align: center;
+    }
+    .tarjeta-dibujo-guardado img {
+      width: 100%;
+      height: 85px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .tarjeta-dibujo-guardado span {
+      font-size: 0.72rem;
+      font-weight: bold;
+      color: #162433;
+    }
+    .sala-chat {
+      background-color: #e6fbff;
+      background-image: url("https://files.catbox.moe/yge2qy.jpg");
+      background-size: cover;
+      background-position: center;
+      border: 1.5px solid #869cff;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+    }
+    .lista-mensajes-chat {
+      height: 340px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 10px;
+      background-color: rgba(255, 255, 255, 0.52);
+      border-radius: 16px;
+      margin-bottom: 10px;
+      text-align: left;
+      box-sizing: border-box;
+    }
+    .burbuja-mensaje {
+      background-color: #e6fbff;
+      color: #000000;
+      border: 2px solid #869cff;
+      box-shadow: none;
+      border-radius: 18px;
+      padding: 9px 13px;
+      max-width: 90%;
+      align-self: flex-start;
+      box-sizing: border-box;
+    }
+    .autor-mensaje {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: #000000;
+      margin-bottom: 3px;
+    }
+    .texto-mensaje {
+      color: #000000;
+      font-size: 0.92rem;
+      line-height: 1.35;
+      word-break: break-word;
+      margin: 0;
+    }
+    .hora-mensaje {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.72rem;
+      color: #000000;
+      opacity: 0.75;
+      text-align: right;
+    }
+    .barra-envio-chat {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      width: 100%;
+    }
+    .input-chat {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      background-color: #e6fbff;
+      color: #000000;
+      border: 1.5px solid #869cff;
+      border-radius: 22px;
+      padding: 0 15px;
+      font-size: 0.92rem;
+      font-family: sans-serif;
+      outline: none;
+      box-sizing: border-box;
+    }
+    .input-chat::placeholder {
+      color: #000000;
+      opacity: 0.65;
+    }
+    .btn-enviar-chat {
+      flex-shrink: 0;
+      height: 44px;
+      background-color: #e6fbff;
+      color: #000000;
+      border: 1.5px solid #869cff;
+      border-radius: 22px;
+      padding: 0 18px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+    .btn-enviar-chat:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .meta-chat {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 7px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: #000000;
+      background-color: rgba(230, 251, 255, 0.88);
+      padding: 5px 12px;
+      border-radius: 14px;
+    }
+    .titulo-galeria {
+      margin-top: 0;
+      margin-bottom: 14px;
+      color: #000000;
+      font-size: 1.15rem;
+      font-weight: bold;
+      line-height: 1.3;
+    }
+    .lista-quotes {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .lista-quotes img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 1.5px solid #869cff;
+      box-sizing: border-box;
+    }
+    .banner-info {
+      display: block;
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1.5px solid #869cff;
+      margin-bottom: 14px;
+      box-sizing: border-box;
+    }
+    .contenido-info {
+      text-align: left;
+      background-color: #f4f9ff;
+      border: 1.5px solid #869cff;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #162433;
+      max-height: 55vh;
+      overflow-y: auto;
+      margin-bottom: 14px;
+      box-sizing: border-box;
+    }
+    .contenido-info h3 {
+      color: #869cff;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+    .contenido-info h3:first-child {
+      margin-top: 0;
+    }
+    .contenido-info p {
+      margin: 0 0 10px 0;
+    }
+    .contenido-info ol {
+      margin: 0 0 10px 0;
+      padding-left: 18px;
+    }
+    .contenido-info li {
+      margin-bottom: 8px;
+    }
+    .caja-aviso {
+      background-color: #f4f9ff;
+      border: 1.5px solid #869cff;
+      border-radius: 16px;
+      padding: 16px 14px;
+      margin-bottom: 14px;
+      box-sizing: border-box;
+    }
+    .titulo-aviso {
+      margin: 0 0 10px 0;
+      color: #869cff;
+      font-size: 1.25rem;
+    }
+    .texto-aviso {
+      margin: 0 0 8px 0;
+      color: #162433;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    .proximamente-aviso {
+      margin: 8px 0 12px 0;
+      color: #4f46e5;
+      font-size: 0.95rem;
+      font-weight: bold;
+    }
+    .mini-cinnamoroll {
+      display: block;
+      margin: 0 auto;
+      width: 64px;
+      height: auto;
+      image-rendering: pixelated;
+    }
+    .mini-cinnamoroll-chico {
+      display: inline-block;
+      vertical-align: middle;
+      width: 30px;
+      height: auto;
+      image-rendering: pixelated;
+    }
+    .espacio-calendario {
+      background-color: #f4f9ff;
+      border: 1.5px solid #869cff;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+      box-sizing: border-box;
+    }
+    .subtitulo-calendario {
+      margin: 0 0 10px 0;
+      color: #4f46e5;
+      font-size: 0.95rem;
+      font-weight: bold;
+    }
+    .imagen-calendario {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1.5px solid #869cff;
+      box-sizing: border-box;
+    }
+    .librito-mensajes {
+      text-align: left;
+      max-height: 62vh;
+      overflow-y: auto;
+      margin-bottom: 14px;
+      padding-right: 4px;
+      box-sizing: border-box;
+    }
+    .pagina-librito {
+      background-color: #f4f9ff;
+      border: 1.5px solid #869cff;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #162433;
+      box-sizing: border-box;
+    }
+    .pagina-librito h2 {
+      margin: 0 0 10px 0;
+      color: #869cff;
+      font-size: 1.15rem;
+      text-align: center;
+    }
+    .pagina-librito h3 {
+      margin: 12px 0 6px 0;
+      color: #4f46e5;
+      font-size: 1rem;
+    }
+    .pagina-librito p {
+      margin: 0 0 8px 0;
+    }
+    .cita-bloque {
+      border-left: 3px solid #869cff;
+      padding-left: 10px;
+      margin: 8px 0 10px 0;
+      color: #162433;
+    }
+    .encabezado-sub {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-weight: bold;
+      color: #162433;
+      margin: 12px 0 8px 0;
+    }
+    .lista-niveles {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 10px 0;
+    }
+    .lista-niveles li {
+      background-color: #ffffff;
+      border: 1px solid #d8f3ff;
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-bottom: 6px;
+      font-size: 0.86rem;
+    }
+    .lista-puntos {
+      padding-left: 18px;
+      margin: 6px 0 10px 0;
+    }
+    .lista-puntos li {
+      margin-bottom: 4px;
+    }
+    .banner-librito {
+      display: block;
+      width: 100%;
+      height: 105px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1.5px solid #869cff;
+      margin: 12px 0;
+      box-sizing: border-box;
+    }
+    .lista-staff {
+      text-align: left;
+      max-height: 62vh;
+      overflow-y: auto;
+      margin-bottom: 14px;
+      padding-right: 4px;
+      box-sizing: border-box;
+    }
+    .tarjeta-staff {
+      background-color: #f4f9ff;
+      border: 1.5px solid #869cff;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #162433;
+      box-sizing: border-box;
+    }
+    .titulo-intro-staff {
+      margin: 0 0 10px 0;
+      color: #869cff;
+      font-size: 1.05rem;
+      font-weight: bold;
+      text-align: center;
+    }
+    .fila-dato-staff {
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+    .fila-dato-staff:last-child {
+      margin-bottom: 0;
+    }
+    .decoracion-kabbra {
+      text-align: center;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: #4f46e5;
+      margin: 8px 0;
+      white-space: pre-line;
+    }
+    .banner-staff {
+      display: block;
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1.5px solid #869cff;
+      margin: 12px 0 14px 0;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <audio id="musica" loop></audio>
+
+  <div id="portada">
+    <img class="cinnamoroll-top" src="https://cdn.discordapp.com/attachments/1546261943164207245/1584756292461920436/1f175f41f4d445d9fd17b84bfcb2df62.gif?ex=6b2b2ecf&is=6b29dd4f&hm=2a2b60d72d76dbb877ebaef909f6f8d9c46b322ac9205e9953f63b7ac0008e39&" alt="Cinnamoroll pixel">
+    <h1 class="titulo-servidor">Stardust café</h1>
+    <p class="subtitulo-discord">discord</p>
+
+    <div class="botones-principales">
+      <button type="button" class="boton-play" onclick="entrar()">play</button>
+      <button type="button" class="boton-play" onclick="abrirNotes()">notes</button>
+    </div>
+
+    <div class="panel-musica">
+      <div class="fila-cuadrados">
+        <button type="button" id="btnToggle" class="btn-cuadrado" onclick="toggleMusica()">
+          <span class="emoji">🎧</span>
+          <span id="textoToggle">Música (no)</span>
+        </button>
+
+        <button type="button" class="btn-cuadrado" onclick="abrirSelector()">
+          <span class="emoji">💿</span>
+          <span>Elegir música</span>
+        </button>
+
+        <button type="button" class="btn-cuadrado" onclick="quitarMusica()">
+          <span class="emoji">🗑️</span>
+          <span>Quitar</span>
+        </button>
+      </div>
+
+      <p id="estadoMusica" class="estado-musica">Sin música seleccionada</p>
+
+      <div id="selectorPistas" class="selector-pistas">
+        <div>Elige una canción:</div>
+        <button type="button" class="opcion-pista" onclick="seleccionarPista('1', 'https://files.catbox.moe/ouop29.mp3')">1</button>
+        <button type="button" class="opcion-pista" onclick="seleccionarPista('2', 'https://files.catbox.moe/f0sbmk.mp3')">2</button>
+        <button type="button" class="opcion-pista" onclick="abrirSelectorArchivo()">📁 Elegir .mp3 de mi teléfono</button>
+        <input id="inputArchivoLocal" type="file" accept="audio/*" style="display:none;">
+      </div>
+    </div>
+
+    <div class="credito-inicio">
+      <img src="https://cdn.discordapp.com/attachments/1546261943164207245/1584802525545103370/66516455761d597023c7f89a9c083922.gif?ex=6b2b59de&is=6b2a085e&hm=e5859dd05f4805eaac633a7af08d51495ec69357f443255c337b0f86dbe93c01&" alt="Crédito">
+      <span>app hecha por Miri (la owner)</span>
+    </div>
+  </div>
+
+  <div id="notes" class="interior">
+    <h2 class="titulo-notes">Notes</h2>
+    <img class="banner-arriba" src="https://files.catbox.moe/k3m4z3.jpg" alt="Banner Notes">
+
+    <div class="grid-secciones">
+      <button type="button" class="card-seccion" onclick="abrirNotesPizarron()">
+        <img src="https://files.catbox.moe/ehnwhd.jpg" alt="pizarrón">
+        <span>pizarrón</span>
+      </button>
+
+      <button type="button" class="card-seccion" onclick="abrirNotesChat()">
+        <img src="https://files.catbox.moe/xs560b.jpg" alt="chat">
+        <span>chat</span>
+      </button>
+
+      <button type="button" class="card-seccion" onclick="abrirNotesMinijuegos()">
+        <img src="https://files.catbox.moe/hbgnsm.jpe" alt="mini juegos">
+        <span>mini juegos</span>
+      </button>
+    </div>
+
+    <button type="button" class="boton-volver" onclick="volver()">volver</button>
+  </div>
+
+  <div id="notes-pizarron" class="interior">
+    <h2 class="titulo-notes">pizarrón</h2>
+
+    <div class="panel-pizarron">
+      <div class="barra-herramientas-pizarron">
+        <button type="button" id="btnHerramientaDibujar" class="btn-herramienta-pizarron activo" onclick="elegirHerramientaPizarron('dibujar')">Dibujar</button>
+        <button type="button" id="btnHerramientaBorrar" class="btn-herramienta-pizarron" onclick="elegirHerramientaPizarron('borrar')">Borrar</button>
+        <button type="button" id="btnHerramientaLlenar" class="btn-herramienta-pizarron" onclick="elegirHerramientaPizarron('llenar')">Llenar</button>
+        <button type="button" class="btn-herramienta-pizarron" onclick="guardarDibujoPizarron()">Guardar</button>
+      </div>
+
+      <div class="fila-colores-pastel">
+        <button type="button" class="color-pastel-btn activo" style="background-color:#ffc6cb;" onclick="elegirColorPastel('#ffc6cb', this)" aria-label="Rosa pastel"></button>
+        <button type="button" class="color-pastel-btn" style="background-color:#c6d2ff;" onclick="elegirColorPastel('#c6d2ff', this)" aria-label="Azul pastel"></button>
+        <button type="button" class="color-pastel-btn" style="background-color:#f7ffc6;" onclick="elegirColorPastel('#f7ffc6', this)" aria-label="Amarillo pastel"></button>
+        <button type="button" class="color-pastel-btn" style="background-color:#c6fffd;" onclick="elegirColorPastel('#c6fffd', this)" aria-label="Celeste pastel"></button>
+        <button type="button" class="color-pastel-btn" style="background-color:#e4c6ff;" onclick="elegirColorPastel('#e4c6ff', this)" aria-label="Lila pastel"></button>
+        <button type="button" class="color-pastel-btn" style="background-color:#ffe0c6;" onclick="elegirColorPastel('#ffe0c6', this)" aria-label="Durazno pastel"></button>
+      </div>
+
+      <canvas id="lienzoPizarron" class="lienzo-pizarron" width="360" height="240"></canvas>
+
+      <div class="seccion-carpetas-pizarron">
+        <p class="titulo-carpetas-pizarron">Carpetas</p>
+        <div id="gridCarpetasPizarron" class="grid-carpetas-pizarron"></div>
+        <div id="visorCarpetaPizarron" class="visor-carpeta-pizarron"></div>
+      </div>
+    </div>
+
+    <button type="button" class="boton-volver" onclick="abrirNotes()">volver a notes</button>
+  </div>
+  <div id="notes-chat" class="interior chat-grande">
+    <h2 class="titulo-chat-gordo">chat</h2>
+
+    <div id="panelPerfilChat" class="panel-perfil-chat">
+      <h3 class="titulo-perfil-chat">Crea tu perfil</h3>
+
+      <label class="etiqueta-perfil" for="inputApodoChat">Tu apodo:</label>
+      <input
+        id="inputApodoChat"
+        type="text"
+        class="input-perfil-apodo"
+        maxlength="24"
+        placeholder="Escribe tu apodo..."
+      >
+
+      <span class="etiqueta-perfil">Elige un color:</span>
+      <div class="fila-colores-preset">
+        <button type="button" class="swatch-color" style="background-color:#ffc6cb;" data-color="#ffc6cb" onclick="elegirColorPreset('#ffc6cb')" aria-label="#ffc6cb"></button>
+        <button type="button" class="swatch-color" style="background-color:#c6d2ff;" data-color="#c6d2ff" onclick="elegirColorPreset('#c6d2ff')" aria-label="#c6d2ff"></button>
+        <button type="button" class="swatch-color" style="background-color:#4b4c47;" data-color="#4b4c47" onclick="elegirColorPreset('#4b4c47')" aria-label="#4b4c47"></button>
+        <button type="button" class="swatch-color" style="background-color:#f7ffc6;" data-color="#f7ffc6" onclick="elegirColorPreset('#f7ffc6')" aria-label="#f7ffc6"></button>
+        <button type="button" class="swatch-color" style="background-color:#c6fffd;" data-color="#c6fffd" onclick="elegirColorPreset('#c6fffd')" aria-label="#c6fffd"></button>
+      </div>
+
+      <span class="etiqueta-perfil">O pon tu propio código de color:</span>
+      <div class="fila-color-custom">
+        <input
+          id="inputColorHex"
+          type="text"
+          class="input-hex-custom"
+          maxlength="7"
+          placeholder="#ffc6cb"
+        >
+        <input
+          id="inputColorPicker"
+          type="color"
+          class="input-picker-color"
+          value="#ffc6cb"
+        >
+      </div>
+
+      <button type="button" class="btn-aceptar-perfil" onclick="aceptarPerfilChat()">Aceptar</button>
+    </div>
+
+    <div id="contenedorSalaChat" style="display:none;">
+      <div class="barra-usuario-chat">
+        <span class="badge-apodo-chat">
+          <span id="puntoColorActual" class="punto-color-apodo"></span>
+          <span id="textoApodoActual"></span>
+        </span>
+        <button type="button" class="btn-editar-perfil" onclick="mostrarFormularioPerfilChat()">Editar perfil</button>
+      </div>
+
+      <div class="sala-chat">
+        <div id="listaMensajesChat" class="lista-mensajes-chat"></div>
+
+        <div class="barra-envio-chat">
+          <input
+            id="inputChat"
+            type="text"
+            class="input-chat"
+            maxlength="500"
+            placeholder="Escribe aquí (máx. 500)..."
+          >
+          <button id="btnEnviarChat" type="button" class="btn-enviar-chat" onclick="enviarMensajeChat()">
+            Enviar
+          </button>
+        </div>
+
+        <div class="meta-chat">
+          <span id="contadorChat">0/500</span>
+          <span id="estadoEsperaChat">Listo para enviar</span>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="boton-volver" onclick="abrirNotes()">volver a notes</button>
+  </div>
+
+    <div id="notes-minijuegos" class="interior">
+    <h2 class="titulo-notes">mini juegos</h2>
+
+    <img class="banner-minijuegos" src="https://cdn.discordapp.com/attachments/1546261943164207245/1585099284578041978/229f9101eb450b7f4195974147519800.jpg?ex=6b2c6e3f&is=6b2b1cbf&hm=0006df6b53c63186caf1c3d4d2fd65af3fcc52c6f2af0cc3318fdf324616d928&" alt="Banner mini juegos">
+
+    <div class="fila-iconos-pequenos-mj">
+      <button type="button" class="btn-icono-pequeno-mj" onclick="abrirMascotaVirtual()">
+        <img src="https://files.catbox.moe/a9g9d0.jpg" alt="mascota visual">
+        <span>mascota visual</span>
+      </button>
+    </div>
+
+    <div id="panelMascotaVirtual" class="panel-mascota-virtual">
+      <img id="imgMascotaVirtual" class="img-mascota-estado" src="https://files.catbox.moe/4ea8pi.jpg" alt="Mascota">
+      <p id="textoEstadoMascota" class="estado-texto-mascota">¡Lista para jugar y mimar!</p>
+
+      <div class="grid-acciones-emoji">
+        <button type="button" class="btn-emoji-mascota" onclick="accionMascotaVirtual('dormir')">😴 Dormir</button>
+        <button type="button" class="btn-emoji-mascota" onclick="accionMascotaVirtual('comer')">🍰 Comer</button>
+        <button type="button" class="btn-emoji-mascota" onclick="accionMascotaVirtual('jugar')">🎮 Jugar</button>
+        <button type="button" class="btn-emoji-mascota" onclick="accionMascotaVirtual('golpear')">👊 Golpear</button>
+      </div>
+
+      <div class="lista-barritas-mascota">
+        <div class="fila-barrita-mv">
+          <span>Dormir: <span id="valBarraDormir">0</span>%</span>
+          <div class="barra-fondo-mv"><div id="barraDormir" class="barra-relleno-mv"></div></div>
+        </div>
+        <div class="fila-barrita-mv">
+          <span>Comer: <span id="valBarraComer">0</span>%</span>
+          <div class="barra-fondo-mv"><div id="barraComer" class="barra-relleno-mv"></div></div>
+        </div>
+        <div class="fila-barrita-mv">
+          <span>Jugar: <span id="valBarraJugar">0</span>%</span>
+          <div class="barra-fondo-mv"><div id="barraJugar" class="barra-relleno-mv"></div></div>
+        </div>
+        <div class="fila-barrita-mv">
+          <span>Golpear: <span id="valBarraGolpear">0</span>%</span>
+          <div class="barra-fondo-mv"><div id="barraGolpear" class="barra-relleno-mv"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="boton-volver" onclick="abrirNotes()">volver a notes</button>
+  </div>
+  <div id="adentro" class="interior">
+    <img class="banner-arriba" src="https://cdn.discordapp.com/attachments/1546261943164207245/1584801607692849222/933641f7ac5854b67f346ef5c9b03e63.jpg?ex=6b2b5903&is=6b2a0783&hm=b84170abe2a1c926ff578a84b6fcaefbcfb7d456cf63131d165052ab95a02322&" alt="Decoración superior">
+
+    <div class="grid-secciones">
+      <button type="button" class="card-seccion" onclick="abrirInfo()">
+        <img src="https://cdn.discordapp.com/attachments/1546261943164207245/1584800005368185043/06ef85a23b43d6e9740ebd640da6150e.jpg?ex=6b2b5785&is=6b2a0605&hm=61bed82bfaef7ab6a8af4853a8ca2b66c866cdac606d9e343364e401fbc893b5&" alt="Info">
+        <span>Info</span>
+      </button>
+
+      <button type="button" class="card-seccion" onclick="abrirStaff()">
+        <img src="https://cdn.discordapp.com/attachments/1546261943164207245/1584792078737608766/5af0dba41315443fd68e04bd6f401408.jpg?ex=6b2b5023&is=6b29fea3&hm=9a218bd288f5107fa588b69f7d90e1cb2abe24710222e89e1ac49717b7bb648f&" alt="Staff">
+        <span>Staff</span>
+      </button>
+
+      <button type="button" class="card-seccion" onclick="abrirGuias()">
+        <img src="https://cdn.discordapp.com/attachments/1546261943164207245/1584791737405276160/bb7e8dd111ce744d7418a98056234ce6.jpg?ex=6b2b4fd2&is=6b29fe52&hm=5a06f9bd7281cc26bd480d3309940eb0bce241e7258fa10974405b8085e38f17&" alt="Guías">
+        <span>Guías</span>
+      </button>
+
+      <button type="button" class="card-seccion" onclick="abrirPublicacionesDestacadas()">
+        <img src="https://cdn.discordapp.com/attachments/1546261943164207245/1584791358185672714/7ce9ee61045c1bbddb17dbaee8e8acc2.jpg?ex=6b2b4f77&is=6b29fdf7&hm=2ff017aa97d30f38b859027e001c2aa6e80cc02f6f71983fc8f17e0d91401e9d&" alt="Publicaciones destacadas">
+        <span>Publicaciones destacadas</span>
+      </button>
+
+      <button type="button" class="card-seccion" onclick="abrirArteDestacados()">
+        <img src="https://cdn.discordapp.com/attachments/1546261943164207245/1584791607855816755/c26cff6a4369f49a2618c5c69cee315f.jpg?ex=6b2b4fb3&is=6b29fe33&hm=a3142e4daf7bbc21ca682a08c4728ae5a0b517e25070ea8cf832571aeaeea26b&" alt="Arte destacados">
+        <span>Arte destacados</span>
+      </button>
+
+      <button type="button" class="card-seccion" onclick="abrirMensajesImportantes()">
+        <img src="https://files.catbox.moe/fm6ydl.jpg" alt="Mensajes importantes">
+        <span>Mensajes importantes</span>
+      </button>
+
+      <button type="button" class="card-seccion" onclick="abrirCalendario()">
+        <img src="https://cdn.discordapp.com/attachments/1546261943164207245/1584791400434769950/67ac81f6e20dbd17d05d402e97b05af7.jpg?ex=6b2b4f81&is=6b29fe01&hm=aa8289f49e5e4f17011c0a6b1ece7eb1057eee9d092efbc5718aec2cc72198c8&" alt="Calendario">
+        <span>Calendario</span>
+      </button>
+
+      <button type="button" class="card-seccion" onclick="abrirGaleria()">
+        <img src="https://cdn.discordapp.com/attachments/1546261943164207245/1584791148831051786/b562d58eafc3c59f6ebe11e8d6d7f397.jpg?ex=6b2b4f45&is=6b29fdc5&hm=a46b068cb25c49b3b60517f7b2ccaaba532da63e2a1e07369aec81e479d61b3e&" alt="Galería">
+        <span>Galería</span>
+      </button>
+
+      <button type="button" class="card-seccion" onclick="abrirActividades()">
+        <img src="https://cdn.discordapp.com/attachments/1546261943164207245/1584791202887245844/1ddf1e37df6b06983d9b6242c99923a0.jpg?ex=6b2b4f52&is=6b29fdd2&hm=a4117ba0de604e4c3089d65fd8aa0f8a8ee6cfa12e7a1121b226b4baaa649b90&" alt="Actividades">
+        <span>Actividades</span>
+      </button>
+    </div>
+
+    <img class="banner-abajo" src="https://cdn.discordapp.com/attachments/1546261943164207245/1584801616547151943/3a37ba857bc2f4694480fe316d66ea5d.jpg?ex=6b2b5905&is=6b2a0785&hm=8598f36b0b8af0034ff6120a93a800aa5e2b66fe5862cde19af44df378cbb41c&" alt="Decoración inferior">
+
+    <button type="button" class="boton-volver" onclick="volver()">volver</button>
+  </div>
+
+  <div id="info" class="interior">
+    <img class="banner-info" src="https://cdn.discordapp.com/attachments/1546261943164207245/1585033279705190542/b95ce669ac319e0147807de5f4017665.jpg?ex=6b2c30c6&is=6b2adf46&hm=0e73a51ce3be0859383d5cd0e0879f58a7925006f5cc4f967e8bca6e9a734423&" alt="Banner Info">
+
+    <div class="contenido-info">
+      <h3>1. Enfoque</h3>
+      <p>Nuestro servidor está dirigido principalmente a estudiantes de secundaria, preparatoria y etapa preuniversitaria.</p>
+      <p>Su objetivo es responder dudas académicas, ofrecer o recibir tutorías personalizadas (según las necesidades de cada integrante) y proporcionar guías de estudio.</p>
+
+      <h3>2. Tutoría</h3>
+      <p>La parte más importante del servidor; precisamente las personas que se encargan de ayudar o quieren recibir ayuda. Tú también puedes ser parte de ellos.</p>
+      <p><strong>Profesor:</strong> alguien que se encargue de responder dudas, dar tutoría y dar consejos. No solo beneficia a quien está aprendiendo, sino también a quien asume este rol, ya que el mismo proceso le aporta crecimiento y aprendizaje.</p>
+      <ol>
+        <li>Las habilidades de enseñanza son muy importantes, porque enseñar es una de las formas más efectivas de consolidar lo que sabes: explicar un tema a alguien más te obliga a estructurarlo con claridad y a reforzar tu propio dominio sobre él.</li>
+        <li>Mejor comunicación y liderazgo: el simple hecho de saber guiar a personas nuevas, aprender a adaptar tu lenguaje al nivel de la persona, usar ejemplos y metáforas, saber corregir sin hacer sentir mal a la otra persona y facilitar cuando toque coordinar un equipo o una competencia donde se necesiten esas habilidades.</li>
+        <li>Mejor observación y análisis: significa que eres capaz de notar cuando a alguien se le está dificultando algo, encontrar una manera diferente de explicarle específicamente a esa persona y analizar qué podría mejorar o no.</li>
+      </ol>
+
+      <h3>3. Actividades</h3>
+      <p>Actividades semanales, en semanas de vacaciones y mucho más.</p>
+      <p><strong>Noches de juegos:</strong> jugar títulos como Among Us, Stop, Gartic, etc., una vez a la semana o cada 15 días. Depende mucho de la disponibilidad y los ánimos de las personas, ¡pero en semanas de vacaciones pueden ser incluso más seguidas!</p>
+      <p><strong>Encuestas diarias:</strong> preguntas y encuestas donde pueden responder lo que ustedes quieran y opinar.</p>
+      <p><strong>Actividades sencillas:</strong> dinámicas como dibujar algo, poner su canción favorita, opinar sobre algún tema, hacer tablas de comparación de reacciones, etc.</p>
+      <p>Por cada actividad realizada ganan estrellitas, ¡eso significa que mientras suben de nivel, ganan más recompensas!</p>
+    </div>
+
+    <button type="button" class="boton-volver" onclick="volverADentro()">volver</button>
+  </div>
+
+  <div id="galeria" class="interior">
+    <h2 class="titulo-galeria">Quotes y mensajes importantes del servidor</h2>
+
+    <div class="lista-quotes">
+      <img src="https://cdn.discordapp.com/attachments/1543101102877311096/1583333317384863834/quote_1583333253249638512.png?ex=6b2bf04f&is=6b2a9ecf&hm=f90e90061400f1425bb9b2f8bff1100a6b4745f163041a9fee5a466b0b382941&" alt="Quote 1">
+      <img src="https://cdn.discordapp.com/attachments/1546261943164207245/1585028891536523384/quote_1582678657917390869.png?ex=6b2c2cb0&is=6b2adb30&hm=e264dbfd22ec3945805eb7d104183c1f665dfb2dc37f30eef7ad2c574e6c376d&" alt="Quote 2">
+      <img src="https://cdn.discordapp.com/attachments/1546261943164207245/1585028891939180574/quote_1582978032606380053.png?ex=6b2c2cb0&is=6b2adb30&hm=49989ce33a914e30fed36a76025babf5770c6aad514c16f4fd57e9e0ba4e9e2c&" alt="Quote 3">
+      <img src="https://cdn.discordapp.com/attachments/1546261943164207245/1585028892379320371/quote_1582993737376866429.png?ex=6b2c2cb0&is=6b2adb30&hm=69aa67cac228bf619ec206b789f35963f757cff6e769f48fe1af7a07d680c35b&" alt="Quote 4">
+      <img src="https://cdn.discordapp.com/attachments/1546261943164207245/1585028892672925799/quote_1583264359776387264.png?ex=6b2c2cb0&is=6b2adb30&hm=82ac175f64ba115789bfda57866dbb3ece6a38e936f34ffd20848f8ec58712d6&" alt="Quote 5">
+      <img src="https://cdn.discordapp.com/attachments/1546261943164207245/1585028892983427122/quote_1583266291890786445.png?ex=6b2c2cb0&is=6b2adb30&hm=8757c335755418157c9cd82c99cddc1225c9ffdfd120d764fd475d12553bb6d5&" alt="Quote 6">
+      <img src="https://cdn.discordapp.com/attachments/1546261943164207245/1585028893339951225/quote_1583332628369641494.png?ex=6b2c2cb0&is=6b2adb30&hm=364dd93f2be37615bff851d563853faa86d2a13130e0969fd5cc517fe4701393&" alt="Quote 7">
+      <img src="https://cdn.discordapp.com/attachments/1546261943164207245/1585028893784412251/quote_1583331884820074651-1.png?ex=6b2c2cb0&is=6b2adb30&hm=2712620140d013bb0628f940cc636d954fe19b85661e836710e1d3d3284d04bc&" alt="Quote 8">
+      <img src="https://cdn.discordapp.com/attachments/1543101102877311096/1582982203325943818/quote_1582982019460366349.png?ex=6b2bfacf&is=6b2aa94f&hm=88cb23f2f491b9475b21badb75bfe161c1ee9ba6c239f7c694041e0dba98ddf6&" alt="Quote 9">
+    </div>
+
+    <button type="button" class="boton-volver" onclick="volverADentro()">volver</button>
+  </div>
+
+  <div id="guias" class="interior">
+    <div class="caja-aviso">
+      <h2 class="titulo-aviso">Guías</h2>
+      <p class="texto-aviso">Acá se van a poner guías y tutoriales hechos por la comunidad.</p>
+      <p class="proximamente-aviso">Próximamente...</p>
+      <img class="mini-cinnamoroll" src="https://cdn.discordapp.com/attachments/1546261943164207245/1585039128104411247/60c554af0ce816d9626dfc8f36316fe3.gif?ex=6b2c3638&is=6b2ae4b8&hm=682ba668ce9624bda30aae398e2f65d1abb8ece8390006b75129c9d93117e3ee&" alt="Mini Cinnamoroll">
+    </div>
+    <button type="button" class="boton-volver" onclick="volverADentro()">volver</button>
+  </div>
+
+  <div id="publicaciones-destacadas" class="interior">
+    <div class="caja-aviso">
+      <h2 class="titulo-aviso">Publicaciones destacadas</h2>
+      <p class="texto-aviso">Acá se van a poner todas las publicaciones destacadas entre todos, las ganadoras de concursos o las publicaciones que les gustaron a los miembros.</p>
+      <p class="proximamente-aviso">Próximamente...</p>
+      <img class="mini-cinnamoroll" src="https://cdn.discordapp.com/attachments/1546261943164207245/1585039128104411247/60c554af0ce816d9626dfc8f36316fe3.gif?ex=6b2c3638&is=6b2ae4b8&hm=682ba668ce9624bda30aae398e2f65d1abb8ece8390006b75129c9d93117e3ee&" alt="Mini Cinnamoroll">
+    </div>
+    <button type="button" class="boton-volver" onclick="volverADentro()">volver</button>
+  </div>
+
+  <div id="arte-destacados" class="interior">
+    <div class="caja-aviso">
+      <h2 class="titulo-aviso">Arte destacados</h2>
+      <p class="texto-aviso">Acá se van a poner todos los artes destacados entre todos, los ganadores de concursos o los artes que les gustaron a los miembros.</p>
+      <p class="proximamente-aviso">Próximamente...</p>
+      <img class="mini-cinnamoroll" src="https://cdn.discordapp.com/attachments/1546261943164207245/1585039128104411247/60c554af0ce816d9626dfc8f36316fe3.gif?ex=6b2c3638&is=6b2ae4b8&hm=682ba668ce9624bda30aae398e2f65d1abb8ece8390006b75129c9d93117e3ee&" alt="Mini Cinnamoroll">
+    </div>
+    <button type="button" class="boton-volver" onclick="volverADentro()">volver</button>
+  </div>
+
+  <div id="calendario" class="interior">
+    <div class="caja-aviso">
+      <h2 class="titulo-aviso">Calendario</h2>
+      <p class="texto-aviso">Acá se van a poner los horarios y calendarios del servidor.</p>
+    </div>
+
+    <div class="espacio-calendario">
+      <p class="subtitulo-calendario">Calendario de diciembre</p>
+      <img class="imagen-calendario" src="https://cdn.discordapp.com/attachments/1543098679664054272/1572351416494719106/768_sin_titulo_20261117153505.png?ex=6b2c325e&is=6b2ae0de&hm=0031970fa4bd942e8cdbded1979b00096300aebe39f55f0820df4300ce6f23d8&" alt="Calendario de diciembre">
+    </div>
+
+    <button type="button" class="boton-volver" onclick="volverADentro()">volver</button>
+  </div>
+
+  <div id="actividades" class="interior">
+    <div class="caja-aviso">
+      <h2 class="titulo-aviso">Actividades</h2>
+      <p class="texto-aviso">Acá se van a poner actividades, momentos de actividades y proceso de eventos.</p>
+      <p class="proximamente-aviso">Próximamente...</p>
+      <img class="mini-cinnamoroll" src="https://cdn.discordapp.com/attachments/1546261943164207245/1585039128104411247/60c554af0ce816d9626dfc8f36316fe3.gif?ex=6b2c3638&is=6b2ae4b8&hm=682ba668ce9624bda30aae398e2f65d1abb8ece8390006b75129c9d93117e3ee&" alt="Mini Cinnamoroll">
+    </div>
+    <button type="button" class="boton-volver" onclick="volverADentro()">volver</button>
+  </div>
+  <div id="mensajes-importantes" class="interior">
+    <div class="librito-mensajes">
+      <div class="pagina-librito">
+        <h2>SISTEMA DE ESTRELLITAS</h2>
+        <div class="cita-bloque">
+          Este nuevo sistema es con puntos (llamados estrellitas) desde el 1 hasta el 10, y todos empezamos siendo una mini estrellita y tenemos que evolucionar haciendo actividades, ganando puntos, etc. A medida que avanzamos podemos ganar más beneficios.
+        </div>
+
+        <div class="encabezado-sub">
+          <span>1 ˙꒱</span>
+          <strong>beneficios</strong>
+          <span>𓎟𓎟 ♡♡</span>
+          <img class="mini-cinnamoroll-chico" src="https://files.catbox.moe/rsk9br.png" alt="Cinnamoroll 1">
+        </div>
+
+        <ul class="lista-niveles">
+          <li>Estrellita 1: se necesitan 50 estrellitas</li>
+          <li>Estrellita 2: se necesitan 70 estrellitas</li>
+          <li>Estrellita 3: se necesitan 90 estrellitas</li>
+          <li>Estrellita 4: se necesitan 110 estrellitas</li>
+          <li>Estrellita 5: se necesitan 160 estrellitas</li>
+          <li>Estrellita 6: se necesitan 230 estrellitas</li>
+          <li>Estrellita 7: se necesitan 330 estrellitas</li>
+          <li>Estrellita 8: se necesitan 460 estrellitas</li>
+          <li>Estrellita 9: se necesitan 620 estrellitas</li>
+          <li>Estrellita 10: se necesitan 800 estrellitas</li>
+        </ul>
+
+        <h3>A CONTINUACIÓN LOS BENEFICIOS</h3>
+        <p><strong>Aviso:</strong> los beneficios están siendo cambiados para mejor calidad, ¡te avisaremos después!</p>
+
+        <div class="cita-bloque">
+          ¿Cómo puedo ganar puntos?
+        </div>
+
+        <p><strong>Fácil, haciendo actividades. A continuación los puntos que puedes ganar:</strong></p>
+        <ul class="lista-puntos">
+          <li>Actividades fáciles: 10 puntos estrellitas</li>
+          <li>Actividades más difíciles: 20 puntos estrellitas</li>
+          <li>Actividades que van para TikTok: 30 estrellitas</li>
+          <li>Participar en días de juegos: 40 estrellitas</li>
+          <li>Eventos: 50-60 estrellitas</li>
+        </ul>
+
+        <div class="cita-bloque">
+          Esto puede cambiar según el tipo de actividad; de todos modos, en cada actividad se pone debajo cuántas estrellitas ganas.
+        </div>
+
+        <p>Este sistema se acumula: si tienes 200 y después ganas 5 estrellitas, subes a 205. Sí, para llegar al nivel 10 solo necesitas un total de 800 estrellitas acumuladas (eso puede cambiar con los nuevos cambios).</p>
+      </div>
+
+      <img class="banner-librito" src="https://cdn.discordapp.com/attachments/1546261943164207245/1585049644558454924/c588f1af09aa208a84ac1f825a668393.jpg?ex=6b2c4004&is=6b2aee84&hm=fffea118a18d98dd97dfefad6089ce3d1750f2585398d8e381a9156be0f102ff&" alt="Banner separador librito 1">
+
+      <div class="pagina-librito">
+        <h2>ANUNCIO</h2>
+        <div class="cita-bloque">
+          En primer lugar, perdón por el ping; en segundo lugar, les voy a explicar un resumen del servidor y lo que los nuevos deberían hacer, también las cosas que fueron añadidas, así que los viejos también deberían leer esto.
+        </div>
+
+        <p>A continuación vamos a explicar cómo serán las actividades, eventos, nuevos roles, sistemas, etc.</p>
+
+        <div class="encabezado-sub">
+          <span>1 ˙꒱</span>
+          <strong>Actividades</strong>
+          <span>𓎟𓎟 ♡♡</span>
+          <img class="mini-cinnamoroll" src="https://files.catbox.moe/h0r3zb.gif" alt="Cinnamoroll 2">
+        </div>
+
+        <div class="cita-bloque">
+          1. <em>Se han añadido nuevas dinámicas con juegos, y asimismo días para jugarlos, también un calendario con los días que jugaremos.</em>
+        </div>
+
+        <p><strong>Juegos añadidos:</strong></p>
+        <ul class="lista-puntos">
+          <li>Stop</li>
+          <li>Among Us</li>
+          <li>Gartic</li>
+          <li>Roblox</li>
+        </ul>
+
+        <div class="cita-bloque">
+          2. <strong>También un sistema de estrellitas: quienes tengan más estrellitas suben de nivel.</strong><br>
+          «¿Por subir de nivel me da algunos beneficios?»<br>
+          <strong>No, es solo estética... Mentira, sí da beneficios, pero eso lo explicaré después.</strong>
+        </div>
+
+        <img class="banner-librito" src="https://cdn.discordapp.com/attachments/1546261943164207245/1585049621888114960/a5d708b94ca27c979c27c782b3e1290b.jpg?ex=6b2c3ffe&is=6b2aee7e&hm=e7f8ec01225b4cf3604c239fda46714d334d97c10270c0ca1a8a38a78cd73d3f&" alt="Banner separador librito 2">
+
+        <div class="encabezado-sub">
+          <span>2 ˙꒱</span>
+          <strong>Canales</strong>
+          <span>𓎟𓎟 ♡♡</span>
+          <img class="mini-cinnamoroll" src="https://files.catbox.moe/rsk9br.png" alt="Cinnamoroll 3">
+        </div>
+
+        <div class="cita-bloque">
+          Creo que algunos no han leído el canal de info, pero en pocas palabras son foros donde pueden hacer recomendaciones (de cualquier tipo), guías, hablar de temas e incluso en <em>yup time</em> hablar de temas libres.
+        </div>
+
+        <div class="encabezado-sub">
+          <span>3 ˙꒱</span>
+          <strong>Extras</strong>
+          <span>𓎟𓎟 ♡♡</span>
+          <img class="mini-cinnamoroll" src="https://files.catbox.moe/h0r3zb.gif" alt="Cinnamoroll 4">
+        </div>
+
+        <div class="cita-bloque">
+          Las postulaciones para staff terminan el 28 de diciembre.
+        </div>
+
+        <div class="cita-bloque">
+          Recuerda que seguimos aceptando sugerencias y alianzas por ticket.
+        </div>
+      </div>
+
+      <div class="caja-aviso" style="margin-top:12px; margin-bottom:0;">
+        <p class="proximamente-aviso" style="margin-top:0;">Espera la próxima actualización...</p>
+        <img class="mini-cinnamoroll" src="https://files.catbox.moe/rsk9br.png" alt="Cinnamoroll 5">
+      </div>
+    </div>
+
+    <button type="button" class="boton-volver" onclick="volverADentro()">volver</button>
+  </div>
+
+  <div id="staff" class="interior">
+    <div class="caja-aviso">
+      <h2 class="titulo-aviso">Staff</h2>
+      <p class="texto-aviso">A continuación la presentación del staff.</p>
+    </div>
+
+    <div class="lista-staff">
+      <div class="tarjeta-staff">
+        <div class="titulo-intro-staff"><u>My intro</u> !</div>
+        <div class="fila-dato-staff">﹗﹗﹐﹚？<strong><u>Nombre/Apodo</u></strong>: Miri﹑✿</div>
+        <div class="fila-dato-staff">（▨）<strong><u>Cumpleaños/edad</u></strong>: 9 de enero / 14 casi 15 años ﹒ᶻᶻ</div>
+        <div class="fila-dato-staff">→﹒☁️ ﹒﹢﹐<strong><u>Pronombres</u></strong>: She/her (o any, igualmente no me importa tanto) ﹐⊹</div>
+        <div class="fila-dato-staff">⊂⊃﹒🐬﹗．<strong><u>Función de staff</u></strong>: Soy la owner</div>
+        <div class="fila-dato-staff">、ʬʬ﹒⭔﹕<strong><u>MD</u></strong>: abierto</div>
+        <div class="fila-dato-staff">⿴﹢<strong><u>Frqs</u></strong>:﹑: estoy disponible para recibir cualquier pregunta; si no sé la respuesta, te mando con alguien que sí sabe.</div>
+        <div class="fila-dato-staff">░﹐✶﹕<strong><u>Gustos</u></strong>: Alien Stage, HRS, Genshin, GL, manhwas, neurociencia, psicología, filosofía, sociología, Stella Sora, física teórica, thriller psicológico, terror psicológico, ILLIT, IDLE, J-pop, Vocaloid, Project Sekai, I Love Amy, escribir, leer, dibujar, escuchar música, astronomía, la ciencia en general, lo paranormal, Sanrio, novelas visuales, repostería, la moda, comprar cosas lindas y tener dinero para comprar, etc.</div>
+        <div class="fila-dato-staff">﹏＋⧉˚﹢<strong><u>Disgustos</u></strong>: la gente que cree en los estereotipos, discrimina, se burla de los autistas, la toxicidad, los celos y la ignorancia. ﹒◗．﹫﹐</div>
+        <div class="fila-dato-staff">.<strong><u>Extra</u></strong>: amo mucho a Cinnamoroll y hablar.</div>
+      </div>
+
+      <img class="banner-staff" src="https://cdn.discordapp.com/attachments/1546261943164207245/1585052194409811978/3989b96f3aa37409afe7d4cf00d36768.jpg?ex=6b2c4263&is=6b2af0e3&hm=066a1e36b625c5c65fc2611d9013c3c594c536a138af98f56786a333145dd1b1&" alt="Banner Staff Miri">
+
+      <div class="tarjeta-staff">
+        <div class="decoracion-kabbra">
+          ݂ ֟፝⏜͜⏜֟፝͜︵ ݂ ࣪ ⃝ 🪽 ⃝ ݂࣪ ࣪ ︵֟፝͜⏜͜⏜
+          ﹒ ঌ﹒ <strong>Nombre</strong>: Kabra -—
+          ᅠᅠ𐔌﹒ <code>🌙</code> ♡ <strong>Edad</strong>: -.
+          ୧ ❛．<strong>Pronombres</strong>: He/She﹑☽
+          ︶ ⏝ ︶ ୨୧ ︶ ⏝ ︶
+        </div>
+        <div class="fila-dato-staff">{ <code>🩸</code> } <strong>Función</strong>: Admin ﹐</div>
+        <div class="fila-dato-staff">♱ <code>🦇</code> <strong>Pings</strong>: Sí</div>
+        <div class="fila-dato-staff">—— ★ ˙ <strong>DM</strong>: Sí ̟</div>
+        <div class="fila-dato-staff">ᅠᅠ╰ — <strong>Frqs</strong>: Sí</div>
+        <div class="decoracion-kabbra">ׂ ︶︶ ﹢ ׂ ︶︶ ׂ</div>
+        <div class="fila-dato-staff">[ <code>🕯</code> ] <strong>Gustos</strong>: ﹒﹒★☆ Me gusta la escritura, la filosofía, la sociología, la lectura, lo paranormal, la psicología, la anatomía, el dibujo y la escultura en arcilla. Me gusta Hannibal y películas de terror psicológico o crimen.</div>
+        <div class="decoracion-kabbra">ׂ ︶︶ ﹢ ׂ <code>☁️</code> ︶︶ ׂ</div>
+        <div class="fila-dato-staff"><code>⚓️</code> ⛧ <strong>Disgustos</strong>: . . La discriminación, racismo, la ignorancia, personas conflictivas, entre otras cosas derivadas de estas.</div>
+        <div class="decoracion-kabbra">
+          <code>🌒</code> ׂ ︶︶ ﹢ ׂ ︶︶ ׂ
+          ݂ ֟፝⏜͜⏜֟፝͜︵ ݂ ࣪ ⃝ 🪽 ⃝ ݂࣪ ࣪ ︵֟፝͜⏜͜⏜
+          ︶᜔ ︶ <code>🪦</code> ︶᜔ ︶
+          ︙ ︙︙ ︙ ︙︙︙
+          ⛧ ︙︙ ︙ ︙︙ ⛧
+          ⛥ ︙ ︙
+          ⛧ ⛥
+        </div>
+      </div>
+
+      <img class="banner-staff" src="https://cdn.discordapp.com/attachments/1546261943164207245/1585052087287287990/341f0c3a1ef99426c2677791d349154d.jpg?ex=6b2c424a&is=6b2af0ca&hm=101d1d687a0d4ddd72ecdc3818fed69dfefdeace52818b1a7526be15706f1653&" alt="Banner Staff Kabra">
+
+      <div class="tarjeta-staff">
+        <div class="titulo-intro-staff"><u>About me</u> !</div>
+        <div class="fila-dato-staff">﹗﹗﹐🍂﹐<code>Nombre/Apodo:</code> Nam/Namii﹑☕</div>
+        <div class="fila-dato-staff">（🌰) <code>Cumpleaños/Edad:</code> 21 de marzo / 15 años ﹒🍁</div>
+        <div class="fila-dato-staff">→﹒🕯️ ﹒﹢﹐<code>Pronombres:</code> she/her <strong>(ella)</strong>﹐⊹</div>
+        <div class="fila-dato-staff">⊂⊃﹒🍂﹗．<code>Función de staff:</code> Helper</div>
+        <div class="fila-dato-staff">、✦✦﹒⭔<code>MD:</code> Sí, respondo mayormente por MD, así que ante cualquier duda escríbeme por ahí.</div>
+        <div class="fila-dato-staff">⿴﹢<code>Freqs:﹑:</code> Sí</div>
+        <div class="fila-dato-staff">░﹐✶﹕<code>Gustos:</code> •Hacer sentir especiales a las personas que quiere ayudándolas, escuchándolas y dándoles consejos desde el corazón, además de escribir cartas a mano, decorar notas con pegatinas y crear regalos hechos con cariño para guardar recuerdos significativos.</div>
+        <div class="fila-dato-staff">﹏＋⧉˚﹢<code>Disgustos:</code> •Que respondan seco o de mala gana cuando intenta ayudar, sentir que le hablan solo por compromiso, que dejen en visto algo importante, las mentiras innecesarias. ﹒◗．﹫﹐</div>
+        <div class="fila-dato-staff"><code>&lt;&lt;El eco de tu voz resuena en cada decisión&gt;&gt;</code></div>
+      </div>
+
+      <img class="banner-staff" src="https://cdn.discordapp.com/attachments/1546261943164207245/1585052174843650210/6ef58b812c797603d6b60439baf9b517.jpg?ex=6b2c425f&is=6b2af0df&hm=e40b99c030f743c7f2840a1c2f40d4c036a9393c5086cf425e001a77017882a9&" alt="Banner Staff Nam">
+
+      <div class="tarjeta-staff">
+        <div class="titulo-intro-staff"><u>My intro</u> !</div>
+        <div class="fila-dato-staff">﹗﹗﹐﹚？<strong><u>Nombre/Apodo</u></strong>: Abraham/chico fiel</div>
+        <div class="fila-dato-staff">（▨）<strong><u>Cumpleaños/edad</u></strong>: 27/4, 17 años ﹒ᶻᶻ</div>
+        <div class="fila-dato-staff">→﹒☁️ ﹒﹢﹐<strong><u>Pronombres</u></strong>: he</div>
+        <div class="fila-dato-staff">⊂⊃﹒🐬﹗．<strong><u>Función de staff</u></strong>: Mod</div>
+        <div class="fila-dato-staff">、ʬʬ﹒⭔﹕<strong><u>MD</u></strong>: abierto</div>
+        <div class="fila-dato-staff">░﹐✶﹕<strong><u>Gustos</u></strong>: música y hablar</div>
+        <div class="fila-dato-staff">﹏＋⧉˚﹢<strong><u>Disgustos</u></strong>: la falta de moral ﹒◗．﹫﹐</div>
+      </div>
+
+      <img class="banner-staff" src="https://cdn.discordapp.com/attachments/1546261943164207245/1585052098641400028/ea3e4776ad5beab69feb593c72f699e8.jpg?ex=6b2c424d&is=6b2af0cd&hm=4117f22a2dbdf081e82320e1b930c9c3fdf36febfbe51b62ff018f82019acf35&" alt="Banner Staff Abraham">
+    </div>
+
+    <button type="button" class="boton-volver" onclick="volverADentro()">volver</button>
+  </div>
+  <script>
+    const audio = document.getElementById("musica");
+    const textoToggle = document.getElementById("textoToggle");
+    const estadoMusica = document.getElementById("estadoMusica");
+    const selectorPistas = document.getElementById("selectorPistas");
+    const inputArchivoLocal = document.getElementById("inputArchivoLocal");
+    let pistaActual = "";
+
+    const LIMITE_CHAT = 500;
+    const TIEMPO_ESPERA_SEG = 3;
+    const CLAVE_CHAT = "stardust_chat_mensajes_v2";
+    const CLAVE_PERFIL = "stardust_chat_perfil_v1";
+
+    const panelPerfilChat = document.getElementById("panelPerfilChat");
+    const contenedorSalaChat = document.getElementById("contenedorSalaChat");
+    const inputApodoChat = document.getElementById("inputApodoChat");
+    const inputColorHex = document.getElementById("inputColorHex");
+    const inputColorPicker = document.getElementById("inputColorPicker");
+    const puntoColorActual = document.getElementById("puntoColorActual");
+    const textoApodoActual = document.getElementById("textoApodoActual");
+
+    const inputChat = document.getElementById("inputChat");
+    const btnEnviarChat = document.getElementById("btnEnviarChat");
+    const contadorChat = document.getElementById("contadorChat");
+    const estadoEsperaChat = document.getElementById("estadoEsperaChat");
+    const listaMensajesChat = document.getElementById("listaMensajesChat");
+    let intervaloEsperaChat = null;
+    let segundosRestantesChat = 0;
+    let colorSeleccionadoChat = "#ffc6cb";
+
+    function ocultarTodo() {
+      document.getElementById("portada").style.display = "none";
+      document.getElementById("notes").style.display = "none";
+      document.getElementById("notes-pizarron").style.display = "none";
+      document.getElementById("notes-chat").style.display = "none";
+      document.getElementById("notes-minijuegos").style.display = "none";
+      document.getElementById("adentro").style.display = "none";
+      document.getElementById("info").style.display = "none";
+      document.getElementById("galeria").style.display = "none";
+      document.getElementById("guias").style.display = "none";
+      document.getElementById("publicaciones-destacadas").style.display = "none";
+      document.getElementById("arte-destacados").style.display = "none";
+      document.getElementById("calendario").style.display = "none";
+      document.getElementById("actividades").style.display = "none";
+      document.getElementById("mensajes-importantes").style.display = "none";
+      document.getElementById("staff").style.display = "none";
+    }
+
+    function normalizarHex(valor) {
+      let hex = (valor || "").trim();
+      if (!hex) return null;
+      if (!hex.startsWith("#")) hex = "#" + hex;
+      if (/^#[0-9a-fA-F]{6}$/.test(hex)) {
+        return hex.toLowerCase();
+      }
+      return null;
+    }
+
+    function marcarSwatchActivo(hex) {
+      const botones = document.querySelectorAll(".swatch-color");
+      botones.forEach((btn) => {
+        const c = (btn.getAttribute("data-color") || "").toLowerCase();
+        btn.classList.toggle("activo", c === (hex || "").toLowerCase());
+      });
+    }
+
+    function elegirColorPreset(hex) {
+      colorSeleccionadoChat = hex.toLowerCase();
+      inputColorHex.value = colorSeleccionadoChat;
+      inputColorPicker.value = colorSeleccionadoChat;
+      marcarSwatchActivo(colorSeleccionadoChat);
+    }
+
+    inputColorHex.addEventListener("input", () => {
+      const valido = normalizarHex(inputColorHex.value);
+      if (valido) {
+        colorSeleccionadoChat = valido;
+        inputColorPicker.value = valido;
+        marcarSwatchActivo(valido);
+      } else {
+        marcarSwatchActivo("");
+      }
+    });
+
+    inputColorPicker.addEventListener("input", () => {
+      colorSeleccionadoChat = inputColorPicker.value.toLowerCase();
+      inputColorHex.value = colorSeleccionadoChat;
+      marcarSwatchActivo(colorSeleccionadoChat);
+    });
+
+    function obtenerPerfilChat() {
+      try {
+        const raw = localStorage.getItem(CLAVE_PERFIL);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function guardarPerfilChat(perfil) {
+      try {
+        localStorage.setItem(CLAVE_PERFIL, JSON.stringify(perfil));
+      } catch (e) {}
+    }
+
+    function mostrarFormularioPerfilChat() {
+      const perfil = obtenerPerfilChat();
+      if (perfil && perfil.apodo) {
+        inputApodoChat.value = perfil.apodo;
+      }
+      const hexInicial = (perfil && perfil.color) ? perfil.color : "#ffc6cb";
+      colorSeleccionadoChat = hexInicial;
+      inputColorHex.value = hexInicial;
+      inputColorPicker.value = hexInicial;
+      marcarSwatchActivo(hexInicial);
+
+      panelPerfilChat.style.display = "block";
+      contenedorSalaChat.style.display = "none";
+    }
+
+    function mostrarSalaChat(perfil) {
+      puntoColorActual.style.backgroundColor = perfil.color || "#ffc6cb";
+      textoApodoActual.textContent = perfil.apodo;
+      panelPerfilChat.style.display = "none";
+      contenedorSalaChat.style.display = "block";
+      renderizarChat();
+      actualizarContadorChat();
+    }
+
+    function aceptarPerfilChat() {
+      const apodo = inputApodoChat.value.trim();
+      if (!apodo) {
+        inputApodoChat.focus();
+        return;
+      }
+      const hexFinal = normalizarHex(inputColorHex.value) || colorSeleccionadoChat || "#ffc6cb";
+      const perfil = {
+        apodo: apodo,
+        color: hexFinal
+      };
+      guardarPerfilChat(perfil);
+      mostrarSalaChat(perfil);
+    }
+
+    function obtenerHoraActual() {
+      const ahora = new Date();
+      return ahora.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function obtenerMensajesChat() {
+      try {
+        const datos = localStorage.getItem(CLAVE_CHAT);
+        return datos ? JSON.parse(datos) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function guardarMensajesChat(mensajes) {
+      try {
+        localStorage.setItem(CLAVE_CHAT, JSON.stringify(mensajes));
+      } catch (e) {}
+    }
+
+    function renderizarChat() {
+      const mensajes = obtenerMensajesChat();
+      listaMensajesChat.innerHTML = "";
+
+      if (mensajes.length === 0) {
+        const vacio = document.createElement("div");
+        vacio.className = "burbuja-mensaje";
+        vacio.style.borderColor = "#869cff";
+        vacio.innerHTML = '<span class="autor-mensaje">chat</span><p class="texto-mensaje">¡Aún no hay mensajes, sé el primero en escribir!</p><span class="hora-mensaje">Ahora</span>';
+        listaMensajesChat.appendChild(vacio);
+        return;
+      }
+
+      mensajes.forEach((msg) => {
+        const burbuja = document.createElement("div");
+        burbuja.className = "burbuja-mensaje";
+        burbuja.style.borderColor = msg.color || "#869cff";
+
+        const autor = document.createElement("span");
+        autor.className = "autor-mensaje";
+        autor.textContent = msg.apodo || "Anónimo";
+
+        const texto = document.createElement("p");
+        texto.className = "texto-mensaje";
+        texto.textContent = msg.texto;
+
+        const hora = document.createElement("span");
+        hora.className = "hora-mensaje";
+        hora.textContent = msg.hora;
+
+        burbuja.appendChild(autor);
+        burbuja.appendChild(texto);
+        burbuja.appendChild(hora);
+        listaMensajesChat.appendChild(burbuja);
+      });
+
+      listaMensajesChat.scrollTop = listaMensajesChat.scrollHeight;
+    }
+
+    function actualizarContadorChat() {
+      const len = inputChat.value.length;
+      contadorChat.textContent = len + "/" + LIMITE_CHAT;
+    }
+
+    function iniciarEsperaChat(segundos) {
+      segundosRestantesChat = segundos;
+      btnEnviarChat.disabled = true;
+      estadoEsperaChat.textContent = "Espera " + segundosRestantesChat + "s para mandar otro";
+
+      if (intervaloEsperaChat) clearInterval(intervaloEsperaChat);
+
+      intervaloEsperaChat = setInterval(() => {
+        segundosRestantesChat--;
+        if (segundosRestantesChat <= 0) {
+          clearInterval(intervaloEsperaChat);
+          intervaloEsperaChat = null;
+          btnEnviarChat.disabled = false;
+          estadoEsperaChat.textContent = "Listo para enviar";
+        } else {
+          estadoEsperaChat.textContent = "Espera " + segundosRestantesChat + "s para mandar otro";
+        }
+      }, 1000);
+    }
+
+    function enviarMensajeChat() {
+      if (segundosRestantesChat > 0) return;
+
+      const perfil = obtenerPerfilChat();
+      if (!perfil || !perfil.apodo) {
+        mostrarFormularioPerfilChat();
+        return;
+      }
+
+      const limpio = inputChat.value.trim().slice(0, LIMITE_CHAT);
+      if (!limpio) return;
+
+      const mensajes = obtenerMensajesChat();
+      mensajes.push({
+        apodo: perfil.apodo,
+        color: perfil.color || "#ffc6cb",
+        texto: limpio,
+        hora: obtenerHoraActual()
+      });
+
+      guardarMensajesChat(mensajes);
+      inputChat.value = "";
+      actualizarContadorChat();
+      renderizarChat();
+      iniciarEsperaChat(TIEMPO_ESPERA_SEG);
+    }
+
+    inputChat.addEventListener("input", actualizarContadorChat);
+    inputChat.addEventListener("keydown", (evento) => {
+      if (evento.key === "Enter") {
+        evento.preventDefault();
+        enviarMensajeChat();
+      }
+    });
+
+    function entrar() {
+      ocultarTodo();
+      document.getElementById("adentro").style.display = "block";
+    }
+
+    function abrirNotes() {
+      ocultarTodo();
+      document.getElementById("notes").style.display = "block";
+    }
+
+    function abrirNotesPizarron() {
+      ocultarTodo();
+      document.getElementById("notes-pizarron").style.display = "block";
+    }
+
+    function abrirNotesChat() {
+      ocultarTodo();
+      document.getElementById("notes-chat").style.display = "block";
+      const perfil = obtenerPerfilChat();
+      if (perfil && perfil.apodo) {
+        mostrarSalaChat(perfil);
+      } else {
+        mostrarFormularioPerfilChat();
+      }
+    }
+
+    function abrirNotesMinijuegos() {
+      ocultarTodo();
+      document.getElementById("notes-minijuegos").style.display = "block";
+    }
+    function abrirInfo() {
+      ocultarTodo();
+      document.getElementById("info").style.display = "block";
+    }
+
+    function abrirGaleria() {
+      ocultarTodo();
+      document.getElementById("galeria").style.display = "block";
+    }
+
+    function abrirGuias() {
+      ocultarTodo();
+      document.getElementById("guias").style.display = "block";
+    }
+
+    function abrirPublicacionesDestacadas() {
+      ocultarTodo();
+      document.getElementById("publicaciones-destacadas").style.display = "block";
+    }
+
+    function abrirArteDestacados() {
+      ocultarTodo();
+      document.getElementById("arte-destacados").style.display = "block";
+    }
+
+    function abrirCalendario() {
+      ocultarTodo();
+      document.getElementById("calendario").style.display = "block";
+    }
+
+    function abrirActividades() {
+      ocultarTodo();
+      document.getElementById("actividades").style.display = "block";
+    }
+
+    function abrirMensajesImportantes() {
+      ocultarTodo();
+      document.getElementById("mensajes-importantes").style.display = "block";
+    }
+
+    function abrirStaff() {
+      ocultarTodo();
+      document.getElementById("staff").style.display = "block";
+    }
+
+    function volverADentro() {
+      ocultarTodo();
+      document.getElementById("adentro").style.display = "block";
+    }
+
+    function volver() {
+      ocultarTodo();
+      document.getElementById("portada").style.display = "block";
+    }
+
+    function abrirSelector() {
+      selectorPistas.style.display =
+        selectorPistas.style.display === "block" ? "none" : "block";
+    }
+
+    function abrirSelectorArchivo() {
+      inputArchivoLocal.click();
+    }
+
+    function seleccionarPista(nombre, archivo) {
+      pistaActual = nombre;
+      audio.src = archivo;
+      selectorPistas.style.display = "none";
+      audio.play().then(() => {
+        textoToggle.textContent = "Música (si)";
+        estadoMusica.textContent = "Sonando: " + nombre;
+      }).catch(() => {
+        textoToggle.textContent = "Música (no)";
+        estadoMusica.textContent = "No cargó la pista " + nombre + " en este reproductor";
+      });
+    }
+
+    function cargarArchivoLocal(evento) {
+      const archivo = evento.target.files[0];
+      if (!archivo) return;
+      pistaActual = archivo.name;
+      audio.src = URL.createObjectURL(archivo);
+      selectorPistas.style.display = "none";
+      audio.play().then(() => {
+        textoToggle.textContent = "Música (si)";
+        estadoMusica.textContent = "Sonando: " + archivo.name;
+      }).catch(() => {
+        textoToggle.textContent = "Música (no)";
+        estadoMusica.textContent = "Lista: " + archivo.name;
+      });
+    }
+
+    function toggleMusica() {
+      if (!audio.src) {
+        estadoMusica.textContent = "Primero toca 💿 Elegir música";
+        return;
+      }
+      if (audio.paused) {
+        audio.play();
+        textoToggle.textContent = "Música (si)";
+        estadoMusica.textContent = "Sonando: " + pistaActual;
+      } else {
+        audio.pause();
+        textoToggle.textContent = "Música (no)";
+        estadoMusica.textContent = "Pausada: " + pistaActual;
+      }
+    }
+
+    function quitarMusica() {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+      pistaActual = "";
+      textoToggle.textContent = "Música (no)";
+      estadoMusica.textContent = "Música quitada";
+    }
+    const URL_FONDO_PIZARRON = "https://files.catbox.moe/o8o55e.jpg";
+    const URL_ICONO_CARPETA = "https://files.catbox.moe/xtl66h.jpg";
+    const CLAVE_MINI_CARPETA = "stardust_pizarron_mini_5_v1";
+    const CLAVE_CARPETA_GENERAL = "stardust_pizarron_general_v1";
+    const MAX_MINI_CARPETA = 5;
+
+    const lienzoPizarron = document.getElementById("lienzoPizarron");
+    const ctxPizarron = lienzoPizarron.getContext("2d");
+    const gridCarpetasPizarron = document.getElementById("gridCarpetasPizarron");
+    const visorCarpetaPizarron = document.getElementById("visorCarpetaPizarron");
+
+    let herramientaPizarron = "dibujar";
+    let colorPizarron = "#ffc6cb";
+    let dibujandoPizarron = false;
+    let ultimoXPizarron = 0;
+    let ultimoYPizarron = 0;
+    let imagenFondoPizarron = new Image();
+    imagenFondoPizarron.crossOrigin = "anonymous";
+    imagenFondoPizarron.src = URL_FONDO_PIZARRON;
+
+    function dibujarFondoEnLienzo() {
+      ctxPizarron.clearRect(0, 0, lienzoPizarron.width, lienzoPizarron.height);
+      if (imagenFondoPizarron.complete && imagenFondoPizarron.naturalWidth > 0) {
+        ctxPizarron.drawImage(imagenFondoPizarron, 0, 0, lienzoPizarron.width, lienzoPizarron.height);
+      } else {
+        ctxPizarron.fillStyle = "#ffffff";
+        ctxPizarron.fillRect(0, 0, lienzoPizarron.width, lienzoPizarron.height);
+      }
+    }
+
+    imagenFondoPizarron.onload = () => {
+      dibujarFondoEnLienzo();
+    };
+
+    function elegirHerramientaPizarron(herramienta) {
+      herramientaPizarron = herramienta;
+      document.getElementById("btnHerramientaDibujar").classList.toggle("activo", herramienta === "dibujar");
+      document.getElementById("btnHerramientaBorrar").classList.toggle("activo", herramienta === "borrar");
+      document.getElementById("btnHerramientaLlenar").classList.toggle("activo", herramienta === "llenar");
+    }
+
+    function elegirColorPastel(hex, boton) {
+      colorPizarron = hex;
+      if (herramientaPizarron === "borrar") {
+        elegirHerramientaPizarron("dibujar");
+      }
+      document.querySelectorAll(".color-pastel-btn").forEach((b) => b.classList.remove("activo"));
+      if (boton) boton.classList.add("activo");
+    }
+
+    function obtenerCoordenadasLienzo(evento) {
+      const rect = lienzoPizarron.getBoundingClientRect();
+      const toque = evento.touches && evento.touches[0] ? evento.touches[0] : (evento.changedTouches && evento.changedTouches[0] ? evento.changedTouches[0] : null);
+      const clientX = toque ? toque.clientX : evento.clientX;
+      const clientY = toque ? toque.clientY : evento.clientY;
+      const escalaX = lienzoPizarron.width / rect.width;
+      const escalaY = lienzoPizarron.height / rect.height;
+      return {
+        x: Math.floor((clientX - rect.left) * escalaX),
+        y: Math.floor((clientY - rect.top) * escalaY)
+      };
+    }
+
+    function hexARgba(hex) {
+      const limpio = hex.replace("#", "");
+      const num = parseInt(limpio, 16);
+      return [
+        (num >> 16) & 255,
+        (num >> 8) & 255,
+        num & 255,
+        255
+      ];
+    }
+
+    function llenarAreaLienzo(inicioX, inicioY, colorHex) {
+      if (inicioX < 0 || inicioX >= lienzoPizarron.width || inicioY < 0 || inicioY >= lienzoPizarron.height) return;
+      const imgData = ctxPizarron.getImageData(0, 0, lienzoPizarron.width, lienzoPizarron.height);
+      const datos = imgData.data;
+      const ancho = lienzoPizarron.width;
+      const alto = lienzoPizarron.height;
+      const idxInicio = (inicioY * ancho + inicioX) * 4;
+      const targetR = datos[idxInicio];
+      const targetG = datos[idxInicio + 1];
+      const targetB = datos[idxInicio + 2];
+      const targetA = datos[idxInicio + 3];
+
+      const [fillR, fillG, fillB, fillA] = hexARgba(colorHex);
+      if (targetR === fillR && targetG === fillG && targetB === fillB && targetA === fillA) return;
+
+      const tolerancia = 28;
+      const coincide = (idx) => {
+        return (
+          Math.abs(datos[idx] - targetR) <= tolerancia &&
+          Math.abs(datos[idx + 1] - targetG) <= tolerancia &&
+          Math.abs(datos[idx + 2] - targetB) <= tolerancia &&
+          Math.abs(datos[idx + 3] - targetA) <= tolerancia
+        );
+      };
+
+      const visitado = new Uint8Array(ancho * alto);
+      const pila = [inicioX, inicioY];
+
+      while (pila.length > 0) {
+        const y = pila.pop();
+        const x = pila.pop();
+        if (x < 0 || x >= ancho || y < 0 || y >= alto) continue;
+        const pos = y * ancho + x;
+        if (visitado[pos]) continue;
+        const idx = pos * 4;
+        if (!coincide(idx)) continue;
+
+        visitado[pos] = 1;
+        datos[idx] = fillR;
+        datos[idx + 1] = fillG;
+        datos[idx + 2] = fillB;
+        datos[idx + 3] = fillA;
+
+        pila.push(x + 1, y, x - 1, y, x, y + 1, x, y - 1);
+      }
+
+      ctxPizarron.putImageData(imgData, 0, 0);
+    }
+
+    function iniciarTrazoPizarron(evento) {
+      evento.preventDefault();
+      const pos = obtenerCoordenadasLienzo(evento);
+      if (herramientaPizarron === "llenar") {
+        llenarAreaLienzo(pos.x, pos.y, colorPizarron);
+        return;
+      }
+      dibujandoPizarron = true;
+      ultimoXPizarron = pos.x;
+      ultimoYPizarron = pos.y;
+    }
+
+    function moverTrazoPizarron(evento) {
+      if (!dibujandoPizarron) return;
+      evento.preventDefault();
+      const pos = obtenerCoordenadasLienzo(evento);
+
+      ctxPizarron.save();
+      ctxPizarron.lineCap = "round";
+      ctxPizarron.lineJoin = "round";
+
+      if (herramientaPizarron === "borrar") {
+        ctxPizarron.globalCompositeOperation = "destination-out";
+        ctxPizarron.lineWidth = 18;
+        ctxPizarron.strokeStyle = "rgba(0,0,0,1)";
+      } else {
+        ctxPizarron.globalCompositeOperation = "source-over";
+        ctxPizarron.lineWidth = 5;
+        ctxPizarron.strokeStyle = colorPizarron;
+      }
+
+      ctxPizarron.beginPath();
+      ctxPizarron.moveTo(ultimoXPizarron, ultimoYPizarron);
+      ctxPizarron.lineTo(pos.x, pos.y);
+      ctxPizarron.stroke();
+      ctxPizarron.restore();
+
+      ultimoXPizarron = pos.x;
+      ultimoYPizarron = pos.y;
+    }
+
+    function terminarTrazoPizarron() {
+      dibujandoPizarron = false;
+    }
+
+    lienzoPizarron.addEventListener("mousedown", iniciarTrazoPizarron);
+    lienzoPizarron.addEventListener("mousemove", moverTrazoPizarron);
+    window.addEventListener("mouseup", terminarTrazoPizarron);
+    lienzoPizarron.addEventListener("touchstart", iniciarTrazoPizarron, { passive: false });
+    lienzoPizarron.addEventListener("touchmove", moverTrazoPizarron, { passive: false });
+    window.addEventListener("touchend", terminarTrazoPizarron);
+
+    function leerListaStorage(clave) {
+      try {
+        const raw = localStorage.getItem(clave);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function guardarListaStorage(clave, lista) {
+      try {
+        localStorage.setItem(clave, JSON.stringify(lista));
+      } catch (e) {}
+    }
+
+    function guardarDibujoPizarron() {
+      const dataUrl = lienzoPizarron.toDataURL("image/png");
+      const ahora = new Date();
+      const hora = ahora.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+      const general = leerListaStorage(CLAVE_CARPETA_GENERAL);
+      const numeroDibujo = general.length + 1;
+      const item = {
+        id: Date.now(),
+        titulo: "Dibujo " + numeroDibujo,
+        hora: hora,
+        imagen: dataUrl
+      };
+
+      general.push(item);
+      guardarListaStorage(CLAVE_CARPETA_GENERAL, general);
+
+      const mini = leerListaStorage(CLAVE_MINI_CARPETA);
+      mini.push(item);
+      if (mini.length > MAX_MINI_CARPETA) {
+        mini.shift();
+      }
+      guardarListaStorage(CLAVE_MINI_CARPETA, mini);
+
+      renderizarCarpetasPizarron();
+      mostrarContenidoCarpeta("dibujitos");
+    }
+
+    function mostrarContenidoCarpeta(tipo, indiceReciente) {
+      const general = leerListaStorage(CLAVE_CARPETA_GENERAL);
+      const mini = leerListaStorage(CLAVE_MINI_CARPETA);
+      const recientes = [...general].reverse().slice(0, 3);
+
+      visorCarpetaPizarron.style.display = "block";
+
+      if (tipo === "dibujitos") {
+        let html = '<strong>Carpeta: dibujitos</strong> (Mini carpeta propia: ' + mini.length + '/' + MAX_MINI_CARPETA + ')';
+        if (general.length === 0) {
+          html += '<p style="margin:6px 0 0 0; font-size:0.8rem;">Aún no hay dibujos guardados.</p>';
+        } else {
+          html += '<div class="grid-dibujos-guardados">';
+          [...general].reverse().forEach((d) => {
+            html += '<div class="tarjeta-dibujo-guardado"><img src="' + d.imagen + '" alt="' + d.titulo + '"><span>' + d.titulo + ' (' + d.hora + ')</span></div>';
+          });
+          html += '</div>';
+        }
+        visorCarpetaPizarron.innerHTML = html;
+        return;
+      }
+
+      const elegido = recientes[indiceReciente];
+      if (!elegido) {
+        visorCarpetaPizarron.innerHTML = '<strong>Carpeta vacía</strong><p style="margin:6px 0 0 0; font-size:0.8rem;">Crea un dibujo y toca Guardar.</p>';
+        return;
+      }
+
+      visorCarpetaPizarron.innerHTML =
+        '<strong>' + elegido.titulo + '</strong> <span style="font-size:0.75rem;">(' + elegido.hora + ')</span>' +
+        '<div style="margin-top:8px;"><img src="' + elegido.imagen + '" alt="' + elegido.titulo + '" style="width:100%; max-height:170px; object-fit:contain; border-radius:10px; border:1px solid #869cff;"></div>';
+    }
+
+    function renderizarCarpetasPizarron() {
+      const general = leerListaStorage(CLAVE_CARPETA_GENERAL);
+      const recientes = [...general].reverse().slice(0, 3);
+
+      gridCarpetasPizarron.innerHTML = "";
+
+      const carpetaGeneral = document.createElement("button");
+      carpetaGeneral.type = "button";
+      carpetaGeneral.className = "carpeta-item";
+      carpetaGeneral.onclick = () => mostrarContenidoCarpeta("dibujitos");
+      carpetaGeneral.innerHTML = '<img src="' + URL_ICONO_CARPETA + '" alt="dibujitos"><span>dibujitos</span>';
+      gridCarpetasPizarron.appendChild(carpetaGeneral);
+
+      for (let i = 0; i < 3; i++) {
+        const item = recientes[i];
+        const nombreCarpeta = item ? item.titulo : "Reciente " + (i + 1);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "carpeta-item";
+        btn.onclick = () => mostrarContenidoCarpeta("reciente", i);
+        btn.innerHTML = '<img src="' + URL_ICONO_CARPETA + '" alt="' + nombreCarpeta + '"><span>' + nombreCarpeta + '</span>';
+        gridCarpetasPizarron.appendChild(btn);
+      }
+    }
+
+    dibujarFondoEnLienzo();
+    renderizarCarpetasPizarron();
+    const IMG_MASCOTA_DORMIR = "https://files.catbox.moe/hgp67h.jpg";
+    const IMG_MASCOTA_FELIZ = "https://files.catbox.moe/4ea8pi.jpg";
+    const IMG_MASCOTA_TRISTE = "https://files.catbox.moe/9l0kbs.jpg";
+    const IMG_MASCOTA_MUERTA = "https://files.catbox.moe/oct7s5.jpg";
+    const CLAVE_MASCOTA_BARRAS = "stardust_mascota_barras_v1";
+
+    const panelMascotaVirtual = document.getElementById("panelMascotaVirtual");
+    const imgMascotaVirtual = document.getElementById("imgMascotaVirtual");
+    const textoEstadoMascota = document.getElementById("textoEstadoMascota");
+
+    let barrasMascota = {
+      dormir: 0,
+      comer: 0,
+      jugar: 0,
+      golpear: 0
+    };
+    let mascotaMuerta = false;
+
+    function cargarBarrasMascota() {
+      try {
+        const raw = localStorage.getItem(CLAVE_MASCOTA_BARRAS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          barrasMascota = {
+            dormir: Number(parsed.dormir) || 0,
+            comer: Number(parsed.comer) || 0,
+            jugar: Number(parsed.jugar) || 0,
+            golpear: Number(parsed.golpear) || 0
+          };
+        }
+      } catch (e) {}
+      mascotaMuerta = Object.values(barrasMascota).some((v) => v >= 100);
+      actualizarVistaBarrasMascota();
+      if (mascotaMuerta) {
+        imgMascotaVirtual.src = IMG_MASCOTA_MUERTA;
+        textoEstadoMascota.textContent = "¡Se pasó de 100% y murió por sobredosis!";
+      }
+    }
+
+    function guardarBarrasMascota() {
+      try {
+        localStorage.setItem(CLAVE_MASCOTA_BARRAS, JSON.stringify(barrasMascota));
+      } catch (e) {}
+    }
+
+    function actualizarVistaBarrasMascota() {
+      const claves = ["dormir", "comer", "jugar", "golpear"];
+      claves.forEach((k) => {
+        const val = Math.max(0, Math.min(100, barrasMascota[k]));
+        barrasMascota[k] = val;
+        const cap = k.charAt(0).toUpperCase() + k.slice(1);
+        const spanVal = document.getElementById("valBarra" + cap);
+        const divBarra = document.getElementById("barra" + cap);
+        if (spanVal) spanVal.textContent = val;
+        if (divBarra) divBarra.style.width = val + "%";
+      });
+    }
+
+    function reiniciarMascotaTrasMuerte() {
+      barrasMascota = { dormir: 0, comer: 0, jugar: 0, golpear: 0 };
+      mascotaMuerta = false;
+      guardarBarrasMascota();
+      actualizarVistaBarrasMascota();
+      imgMascotaVirtual.src = IMG_MASCOTA_FELIZ;
+      textoEstadoMascota.textContent = "¡Revivió! Todo en 0%.";
+    }
+
+    function accionMascotaVirtual(tipo) {
+      if (mascotaMuerta) {
+        reiniciarMascotaTrasMuerte();
+        return;
+      }
+
+      barrasMascota[tipo] = Math.min(100, (barrasMascota[tipo] || 0) + 20);
+      guardarBarrasMascota();
+      actualizarVistaBarrasMascota();
+
+      if (barrasMascota[tipo] >= 100) {
+        mascotaMuerta = true;
+        imgMascotaVirtual.src = IMG_MASCOTA_MUERTA;
+        textoEstadoMascota.textContent = "¡Explotó / murió por sobredosis en " + tipo + "! Toca un botón para reiniciar.";
+        return;
+      }
+
+      if (tipo === "dormir") {
+        imgMascotaVirtual.src = IMG_MASCOTA_DORMIR;
+        textoEstadoMascota.textContent = "Zzz... durmiendo";
+      } else if (tipo === "comer" || tipo === "jugar") {
+        imgMascotaVirtual.src = IMG_MASCOTA_FELIZ;
+        textoEstadoMascota.textContent = tipo === "comer" ? "¡Ñam! Muy feliz" : "¡Qué divertido! Muy feliz";
+      } else if (tipo === "golpear") {
+        imgMascotaVirtual.src = IMG_MASCOTA_TRISTE;
+        textoEstadoMascota.textContent = "Auch... se puso triste";
+      }
+    }
+
+    function abrirMascotaVirtual() {
+      panelMascotaVirtual.style.display = "block";
+    }
+
+    setInterval(() => {
+      if (mascotaMuerta) return;
+      let cambio = false;
+      ["dormir", "comer", "jugar", "golpear"].forEach((k) => {
+        if (barrasMascota[k] > 0) {
+          barrasMascota[k] = Math.max(0, barrasMascota[k] - 15);
+          cambio = true;
+        }
+      });
+      if (cambio) {
+        guardarBarrasMascota();
+        actualizarVistaBarrasMascota();
+      }
+    }, 300000);
+
+    cargarBarrasMascota();
+    inputArchivoLocal.addEventListener("change", cargarArchivoLocal);
+    marcarSwatchActivo(colorSeleccionadoChat);
+    inputColorHex.value = colorSeleccionadoChat;
+    renderizarChat();
+    actualizarContadorChat();
+  </script>
+</body>
+</html>
